@@ -1,0 +1,321 @@
+local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+
+local Options = Library.Options
+local Toggles = Library.Toggles
+
+local Window = Library:CreateWindow({
+	Title = "mspaint",
+	Footer = "version: example",
+	Icon = 95816097006870,
+	NotifySide = "Right",
+	ShowCustomCursor = true,
+})
+
+local Tabs = {
+	Main = Window:AddTab("ผู้เล่น", "user"),
+	Key = Window:AddKeyTab("แมพเอาชีวิตรอดจากนักฆ่า"),
+	["UI Settings"] = Window:AddTab("การตั้งค่า", "settings"),
+}
+
+-- Main: Left
+local LeftGroupBox = Tabs.Main:AddLeftGroupbox("Groupbox")
+
+LeftGroupBox:AddToggle("MyToggle", {
+	Text = "This is a toggle",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Default = true,
+	Disabled = false,
+	Visible = true,
+	Risky = false,
+})
+	:AddColorPicker("ColorPicker1", {
+		Default = Color3.new(1, 0, 0),
+		Title = "Some color1",
+		Transparency = 0,
+	})
+	:AddColorPicker("ColorPicker2", {
+		Default = Color3.new(0, 1, 0),
+		Title = "Some color2",
+	})
+
+LeftGroupBox:AddCheckbox("MyCheckbox", {
+	Text = "This is a checkbox",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Default = true,
+	Disabled = false,
+	Visible = true,
+	Risky = false,
+})
+
+local MyButton = LeftGroupBox:AddButton({
+	Text = "Button",
+	Func = function() end,
+	DoubleClick = false,
+	Tooltip = "This is the main button",
+	DisabledTooltip = "I am disabled!",
+	Disabled = false,
+	Visible = true,
+	Risky = false,
+})
+
+MyButton:AddButton({
+	Text = "Sub button",
+	Func = function() end,
+	DoubleClick = true,
+	Tooltip = "This is the sub button",
+	DisabledTooltip = "I am disabled!",
+})
+
+LeftGroupBox:AddButton({
+	Text = "Disabled Button",
+	Func = function() end,
+	DoubleClick = false,
+	Tooltip = "This is a disabled button",
+	DisabledTooltip = "I am disabled!",
+	Disabled = true,
+})
+
+LeftGroupBox:AddLabel("This is a label")
+LeftGroupBox:AddLabel("This is a label\n\nwhich wraps its text!", true)
+LeftGroupBox:AddLabel("This is a label exposed to Labels", true, "TestLabel")
+LeftGroupBox:AddLabel("SecondTestLabel", {
+	Text = "This is a label made with table options and an index",
+	DoesWrap = true,
+})
+LeftGroupBox:AddLabel("SecondTestLabel", {
+	Text = "This is a label that doesn't wrap it's own text",
+	DoesWrap = false,
+})
+
+LeftGroupBox:AddDivider()
+
+LeftGroupBox:AddSlider("MySlider", {
+	Text = "This is my slider!",
+	Default = 0,
+	Min = 0,
+	Max = 5,
+	Rounding = 1,
+	Compact = false,
+	Tooltip = "I am a slider!",
+	DisabledTooltip = "I am disabled!",
+	Disabled = false,
+	Visible = true,
+})
+
+LeftGroupBox:AddInput("MyTextbox", {
+	Default = "My textbox!",
+	Numeric = false,
+	Finished = false,
+	ClearTextOnFocus = true,
+	Text = "This is a textbox",
+	Tooltip = "This is a tooltip",
+	Placeholder = "Placeholder text",
+})
+
+LeftGroupBox:AddLabel("Color"):AddColorPicker("ColorPicker", {
+	Default = Color3.new(0, 1, 0),
+	Title = "Some color",
+	Transparency = 0,
+})
+
+LeftGroupBox:AddLabel("Keybind"):AddKeyPicker("KeyPicker", {
+	Default = "MB2",
+	SyncToggleState = false,
+	Mode = "Toggle",
+	Text = "Auto lockpick safes",
+	NoUI = false,
+})
+
+local LeftGroupBox2 = Tabs.Main:AddLeftGroupbox("Groupbox #2")
+LeftGroupBox2:AddLabel(
+	"This label spans multiple lines! We're gonna run out of UI space...\nJust kidding! Scroll down!\n\n\nHello from below!",
+	true
+)
+
+-- Main: Right
+local DropdownGroupBox = Tabs.Main:AddRightGroupbox("Dropdowns")
+
+DropdownGroupBox:AddDropdown("MyDropdown", {
+	Values = { "This", "is", "a", "dropdown" },
+	Default = 1,
+	Multi = false,
+	Text = "A dropdown",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Searchable = false,
+	Disabled = false,
+	Visible = true,
+})
+
+DropdownGroupBox:AddDropdown("MySearchableDropdown", {
+	Values = { "This", "is", "a", "searchable", "dropdown" },
+	Default = 1,
+	Multi = false,
+	Text = "A searchable dropdown",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Searchable = true,
+	Disabled = false,
+	Visible = true,
+})
+
+DropdownGroupBox:AddDropdown("MyDisplayFormattedDropdown", {
+	Values = { "This", "is", "a", "formatted", "dropdown" },
+	Default = 1,
+	Multi = false,
+	Text = "A display formatted dropdown",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Searchable = false,
+	Disabled = false,
+	Visible = true,
+})
+
+DropdownGroupBox:AddDropdown("MyMultiDropdown", {
+	Values = { "This", "is", "a", "dropdown" },
+	Default = 1,
+	Multi = true,
+	Text = "A multi dropdown",
+	Tooltip = "This is a tooltip",
+})
+
+DropdownGroupBox:AddDropdown("MyDisabledDropdown", {
+	Values = { "This", "is", "a", "dropdown" },
+	Default = 1,
+	Multi = false,
+	Text = "A disabled dropdown",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Disabled = true,
+	Visible = true,
+})
+
+DropdownGroupBox:AddDropdown("MyDisabledValueDropdown", {
+	Values = { "This", "is", "a", "dropdown", "with", "disabled", "value" },
+	DisabledValues = { "disabled" },
+	Default = 1,
+	Multi = false,
+	Text = "A dropdown with disabled value",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Disabled = false,
+	Visible = true,
+})
+
+DropdownGroupBox:AddDropdown("MyVeryLongDropdown", {
+	Values = {
+		"This",
+		"is",
+		"a",
+		"very",
+		"long",
+		"dropdown",
+		"with",
+		"a",
+		"lot",
+		"of",
+		"values",
+		"but",
+		"you",
+		"can",
+		"see",
+		"more",
+		"than",
+		"8",
+		"values",
+	},
+	Default = 1,
+	Multi = false,
+	MaxVisibleDropdownItems = 12,
+	Text = "A very long dropdown",
+	Tooltip = "This is a tooltip",
+	DisabledTooltip = "I am disabled!",
+	Searchable = false,
+	Disabled = false,
+	Visible = true,
+})
+
+DropdownGroupBox:AddDropdown("MyPlayerDropdown", {
+	SpecialType = "Player",
+	ExcludeLocalPlayer = true,
+	Text = "A player dropdown",
+	Tooltip = "This is a tooltip",
+})
+
+DropdownGroupBox:AddDropdown("MyTeamDropdown", {
+	SpecialType = "Team",
+	Text = "A team dropdown",
+	Tooltip = "This is a tooltip",
+})
+
+local TabBox = Tabs.Main:AddRightTabbox()
+
+local Tab1 = TabBox:AddTab("Tab 1")
+Tab1:AddToggle("Tab1Toggle", { Text = "Tab1 Toggle" })
+
+local Tab2 = TabBox:AddTab("Tab 2")
+Tab2:AddToggle("Tab2Toggle", { Text = "Tab2 Toggle" })
+
+-- Key System
+Tabs.Key:AddLabel({
+	Text = "Key: Banana",
+	DoesWrap = true,
+	Size = 16,
+})
+
+Tabs.Key:AddKeyBox("Banana", function() end)
+
+Tabs.Key:AddLabel({
+	Text = "No Key",
+	DoesWrap = true,
+	Size = 16,
+})
+
+Tabs.Key:AddKeyBox(function() end)
+
+-- UI Settings
+local MenuGroup = Tabs["UI Settings"]:AddLeftGroupbox("Menu")
+
+MenuGroup:AddToggle("KeybindMenuOpen", {
+	Default = Library.KeybindFrame.Visible,
+	Text = "Open Keybind Menu",
+})
+MenuGroup:AddToggle("ShowCustomCursor", {
+	Text = "Custom Cursor",
+	Default = true,
+})
+MenuGroup:AddDropdown("NotificationSide", {
+	Values = { "Left", "Right" },
+	Default = "Right",
+	Text = "Notification Side",
+})
+MenuGroup:AddDropdown("DPIDropdown", {
+	Values = { "50%", "75%", "100%", "125%", "150%", "175%", "200%" },
+	Default = "100%",
+	Text = "DPI Scale",
+})
+MenuGroup:AddDivider()
+MenuGroup:AddLabel("Menu bind")
+	:AddKeyPicker("MenuKeybind", { Default = "RightShift", NoUI = true, Text = "Menu keybind" })
+
+MenuGroup:AddButton("Unload", function() end)
+
+Library.ToggleKeybind = Options.MenuKeybind
+
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
+
+ThemeManager:SetFolder("MyScriptHub")
+SaveManager:SetFolder("MyScriptHub/specific-game")
+SaveManager:SetSubFolder("specific-place")
+
+SaveManager:BuildConfigSection(Tabs["UI Settings"])
+ThemeManager:ApplyToTab(Tabs["UI Settings"])
